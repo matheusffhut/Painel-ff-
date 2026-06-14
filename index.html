@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF Panel Pro - Sensibilidade & Auxiliar</title>
+    <style>
+        :root {
+            --primary: #ff4a00;
+            --bg-dark: #0d0e12;
+            --bg-card: #181a23;
+            --text: #ffffff;
+            --gray: #8b8e99;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text);
+        }
+
+        header {
+            background: linear-gradient(135deg, #111, var(--primary));
+            padding: 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--primary);
+            box-shadow: 0 4px 15px rgba(255, 74, 0, 0.3);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media(min-width: 768px) {
+            .grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid #2a2d3d;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: var(--primary);
+            border-bottom: 1px solid #2a2d3d;
+            padding-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .switch-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 26px;
+        }
+
+        .switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #333;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px; width: 18px;
+            left: 4px; bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider { background-color: var(--primary); }
+        input:checked + .slider:before { transform: translateX(24px); }
+
+        /* Botões e Inputs */
+        select, button {
+            width: 100%;
+            padding: 12px;
+            background-color: #252836;
+            border: 1px solid #3d425c;
+            color: white;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button {
+            background-color: var(--primary);
+            border: none;
+            transition: background 0.2s;
+        }
+
+        button:hover { background-color: #e04100; }
+
+        .result-box {
+            background-color: #0f1015;
+            padding: 15px;
+            border-left: 4px solid var(--primary);
+            border-radius: 4px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-family: monospace;
+        }
+
+        /* Guia Prático */
+        .guide-step {
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 2px solid var(--gray);
+        }
+        .guide-step strong { color: var(--primary); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>FF INJECTOR & SENSITIVITY PANEL</h1>
+        <small style="color: #ffb799;">Simulador de Otimização Operacional</small>
+    </header>
+
+    <div class="container">
+        <div class="grid">
+            
+            <div class="card">
+                <h2>Funções de Auxílio (Simulação Aim)</h2>
+                
+                <div class="switch-group">
+                    <span>Aimbot (Travar na Cabeça)</span>
+                    <label class="switch">
+                        <input type="checkbox" id="aimbot">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="switch-group">
+                    <span>Aimlock (Foco de Mira Estabilizado)</span>
+                    <label class="switch">
+                        <input type="checkbox">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="switch-group">
+                    <span>Regedit Mobile (Otimização de Registro)</span>
+                    <label class="switch">
+                        <input type="checkbox">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="switch-group">
+                    <span>No Recoil (Redução de Tremor)</span>
+                    <label class="switch">
+                        <input type="checkbox">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                
+                <p style="font-size: 11px; color: var(--gray); margin-top: 20px;">
+                    *Nota: As chaves acima simulam a ativação visual de scripts de otimização de taxa de quadros e redução de latência de toque.
+                </p>
+            </div>
+
+            <div class="card">
+                <h2>Gerador de Sensi Inteligente</h2>
+                <label for="device">Selecione seu Dispositivo:</label>
+                <select id="device">
+                    <option value="android-low">Android (Até 4GB RAM)</option>
+                    <option value="android-high">Android (Premium / Alta DPI)</option>
+                    <option value="iphone">iPhone / iOS</option>
+                    <option value="emulator">Emulador (PC)</option>
+                </select>
+
+                <label style="display:block; margin-top:15px;">Estilo de Jogo:</label>
+                <select id="style">
+                    <option value="armas-um">Armas de Um Tiro (Desert, Carapina)</option>
+                    <option value="smg">SMG / AR (Thompson, Scar)</option>
+                </select>
+
+                <button onclick="generateSensi()">GERAR CONFIGURAÇÃO PERFEITA</button>
+
+                <div class="result-box" id="resultBox">
+                    <h3 style="margin-top:0; font-size:16px;">Configuração Recomendada:</h3>
+                    <div class="result-item"><span>Geral:</span><span id="v-geral">95</span></div>
+                    <div class="result-item"><span>Ponto Vermelho:</span><span id="v-red">92</span></div>
+                    <div class="result-item"><span>Mira 2x:</span><span id="v-2x">98</span></div>
+                    <div class="result-item"><span>Mira 4x:</span><span id="v-4x">90</span></div>
+                    <div class="result-item"><span>DPI sugerida:</span><span id="v-dpi">580</span></div>
+                    <div class="result-item"><span>Vel. do Ponteiro:</span><span id="v-pointer">Máxima</span></div>
+                </div>
+            </div>
+
+        </div> <div class="card" style="margin-top: 20px;">
+            <h2>A Física do Jogo: Como Subir Capa Sem Trapaças</h2>
+            <p>Usar programas que alteram o jogo gera banimento permanente. A melhor forma de "dar capa" de verdade envolve entender a mecânica de hitbox e o comportamento do botão de disparo:</p>
+            
+            <div class="guide-step">
+                <strong>1. O Truque do Botão em "J" (Meia Lua):</strong> 
+                Não puxe o botão de tiro direto para cima se o inimigo estiver correndo para os lados. Acompanhe o movimento dele fazendo um desenho em formato de "J" ou meia lua com o dedão. Isso força a mira padrão a desgrudar do peito e subir para a cabeça.
+            </div>
+
+            <div class="guide-step">
+                <strong>2. Posicionamento de Mira (Pre-Aiming):</strong>
+                Nunca ande com a mira apontada para o chão. Mantenha a mira sempre na altura do ombro/pescoço imaginário do inimigo. Quando você avistar o oponente, a distância que a mira precisará percorrer até a cabeça será mínima.
+            </div>
+
+            <div class="guide-step">
+                <strong>3. O Tamanho e Posição do Botão de Tiro:</strong>
+                Configure o tamanho do seu botão de disparo entre <strong>45% e 55%</strong> e posicione-o mais na parte inferior da tela. Quanto mais espaço livre você tiver acima do botão, mais área de tela terá para arrastar o dedo e dar o "capa".
+            </div>
+
+            <div class="guide-step">
+                <strong>4. O "Pulo do Gato" com Armas de Um Tiro:</strong>
+                Espere o inimigo atirar primeiro. Quando ele atira, o personagem dele fica completamente parado por uma fração de segundo, facilitando o cálculo da trajetória do seu tiro na cabeça.
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function generateSensi() {
+            const device = document.getElementById('device').value;
+            const style = document.getElementById('style').value;
+            
+            let geral, red, m2x, m4x, dpi, pointer;
+
+            if (device === 'android-low') {
+                geral = Math.floor(Math.random() * (100 - 95 + 1)) + 95;
+                red = 98; m2x = 95; m4x = 100; dpi = "600"; pointer = "Máxima + 1 casa";
+            } else if (device === 'android-high') {
+                geral = Math.floor(Math.random() * (95 - 88 + 1)) + 88;
+                red = 90; m2x = 92; m4x = 88; dpi = "720"; pointer = "Média";
+            } else if (device === 'iphone') {
+                geral = Math.floor(Math.random() * (92 - 85 + 1)) + 85;
+                red = 88; m2x = 90; m4x = 85; dpi = "Acessibilidade: 120Hz"; pointer = "Rápida";
+            } else { // Emulator
+                geral = Math.floor(Math.random() * (60 - 45 + 1)) + 45;
+                red = 50; m2x = 55; m4x = 50; dpi = "X: 1.2 / Y: 2.4 (Ajuste)"; pointer = "Padrão Windows (6/11)";
+            }
+
+            // Ajuste fino baseado no estilo de arma
+            if (style === 'armas-um') {
+                geral = Math.min(100, parseInt(geral) + 3);
+                red = Math.min(100, parseInt(red) + 2);
+            }
+
+            // Exibir no painel
+            document.getElementById('v-geral').innerText = geral;
+            document.getElementById('v-red').innerText = red;
+            document.getElementById('v-2x').innerText = m2x;
+            document.getElementById('v-4x').innerText = m4x;
+            document.getElementById('v-dpi').innerText = dpi;
+            document.getElementById('v-pointer').innerText = pointer;
+
+            // Mostrar a caixa de resultados com efeito suave
+            document.getElementById('resultBox').style.display = 'block';
+        }
+
+        // Alerta estético simulando
